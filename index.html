@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Concentration Problem Solver</title>
+<style>body{font-family:system-ui,sans-serif;max-width:760px;margin:2rem auto;padding:0 1rem;line-height:1.5}label{display:block;margin:.8rem 0}input{width:100%;padding:.6rem;font-size:1rem}button{padding:.7rem 1.2rem;font-size:1rem;cursor:pointer}#out{background:#eef6ff;padding:1rem;border-radius:8px;white-space:pre-wrap}</style>
+</head>
+<body>
+<h1>Concentration Problem Solver</h1>
+<p>Concentration is mass of solute divided by volume of solution: <strong>concentration = mass ÷ volume</strong>.</p>
+<label>Mass of solute (g)<input id="m" type="number" step="any" value="10"></label>
+<label>Volume of solution (dm³)<input id="v" type="number" step="any" value="0.5"></label>
+<button onclick="solve()">Solve</button>
+<h2>Worked steps</h2>
+<p id="out">Enter values and choose Solve.</p>
+<h2>Practice questions</h2>
+<ol><li>5 g of salt dissolves in 0.25 dm³. Find the concentration.</li><li>A solution has concentration 8 g/dm³ and volume 2 dm³. Find the mass.</li><li>12 g of solute gives concentration 6 g/dm³. Find the volume.</li></ol>
+<details><summary>Answers</summary><p>20 g/dm³; 16 g; 2 dm³.</p></details>
+<script>
+function solve(){
+ const m=parseFloat(document.getElementById('m').value),v=parseFloat(document.getElementById('v').value),out=document.getElementById('out');
+ if(!isFinite(m)||!isFinite(v)||m<0||v<=0){out.textContent='Please enter a non-negative mass and a positive volume.';return;}
+ const c=m/v;
+ out.textContent='Concentration = mass ÷ volume\nConcentration = '+m+' ÷ '+v+'\nConcentration = '+c+' g/dm³.';
+}
+solve();
+</script>
+</body>
+</html>
